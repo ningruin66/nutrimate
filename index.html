@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智膳 NutriMate · AI 膳食搭配师</title>
+<meta name="description" content="智膳 NutriMate：输入身体数据与饮食偏好，AI 自动生成符合营养学标准的一日三餐与一周食谱，并给出可视化营养评估。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%232f6b4f'/><path d='M10 20c0-6 4-10 10-10 0 6-4 10-10 10z' fill='%23f6e7c9'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ================= 导航 ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="currentColor"/>
+        <path d="M10 20.5c0-6.2 4.3-10.5 10.5-10.5 0 6.2-4.3 10.5-10.5 10.5z" fill="#f6e7c9"/>
+        <path d="M11 21.5c1.8-4 4.6-6.6 8.4-8" stroke="#2f6b4f" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">智膳<em>NutriMate</em></span>
+    </a>
+    <nav class="nav-links" aria-label="主要导航">
+      <a href="#profile">身体数据</a>
+      <a href="#dashboard">营养看板</a>
+      <a href="#today">今日食谱</a>
+      <a href="#week">一周食谱</a>
+      <a href="#foods">食物库</a>
+      <a href="#method">方法论</a>
+    </nav>
+    <a class="btn btn-sm" href="#profile">开始测算</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>AI × 营养学 · 课程实践项目</p>
+      <h1>让每一餐<br>都有<span class="hl">数据依据</span></h1>
+      <p class="lede">
+        填 5 项身体数据，智膳会用 Mifflin-St Jeor 公式算出你的能量需求，
+        再按食物成分表把热量拆到三餐的每一克食材上——生成一份看得懂、吃得下的配餐方案。
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#profile">免费生成我的食谱</a>
+        <a class="btn btn-ghost" href="#method">它是怎么算的</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>45</strong><span>种常见食材</span></li>
+        <li><strong>9</strong><span>项营养指标</span></li>
+        <li><strong>100%</strong><span>本地计算，无数据上传</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-card" aria-hidden="true">
+      <div class="hero-card-head">
+        <span>今日概览</span><span class="pill-live">实时</span>
+      </div>
+      <div class="hero-ring">
+        <svg viewBox="0 0 180 180">
+          <g transform="rotate(-90 90 90)" fill="none" stroke-width="13" stroke-linecap="butt">
+            <circle cx="90" cy="90" r="72" stroke="#efe9dd"/>
+            <circle id="ringP" cx="90" cy="90" r="72" stroke="#2f6b4f" stroke-dasharray="0 452"/>
+            <circle id="ringF" cx="90" cy="90" r="72" stroke="#d0702c" stroke-dasharray="0 452"/>
+            <circle id="ringC" cx="90" cy="90" r="72" stroke="#c2a35c" stroke-dasharray="0 452"/>
+          </g>
+          <text x="90" y="86" text-anchor="middle" class="ring-num">1790</text>
+          <text x="90" y="108" text-anchor="middle" class="ring-sub">kcal / 日目标</text>
+        </svg>
+      </div>
+      <div class="hero-chips">
+        <div class="chip-mini"><span class="k">蛋白</span><b>98 g</b></div>
+        <div class="chip-mini"><span class="k">脂肪</span><b>60 g</b></div>
+        <div class="chip-mini"><span class="k">碳水</span><b>215 g</b></div>
+      </div>
+      <p class="hero-card-note">示例数据 · 生成后自动替换为你的方案</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 身体数据 ================= -->
+<section class="section" id="profile">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">01 / 身体数据</p>
+      <h2>先认识你，再谈配餐</h2>
+      <p class="sec-desc">所有输入仅在浏览器本地参与计算，刷新后仅保存最后一次设置。</p>
+    </header>
+
+    <div class="profile-grid">
+      <form class="card form" id="profileForm" novalidate>
+        <div class="field-row">
+          <fieldset class="field">
+            <legend>性别</legend>
+            <div class="seg" role="radiogroup" aria-label="性别">
+              <label><input type="radio" name="sex" value="female" checked><span>女</span></label>
+              <label><input type="radio" name="sex" value="male"><span>男</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="age">年龄 <span class="unit">岁</span></label>
+            <input type="number" id="age" name="age" min="12" max="90" value="24" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="height">身高 <span class="unit">cm</span></label>
+            <input type="number" id="height" name="height" min="120" max="220" value="165" required>
+          </div>
+          <div class="field">
+            <label for="weight">体重 <span class="unit">kg</span></label>
+            <input type="number" id="weight" name="weight" min="30" max="180" step="0.1" value="55" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="activity">日常活动量</label>
+          <select id="activity" name="activity">
+            <option value="sedentary">久坐（办公室 / 学生，几乎不运动）</option>
+            <option value="light" selected>轻度活动（每周 1–3 次运动）</option>
+            <option value="moderate">中度活动（每周 3–5 次运动）</option>
+            <option value="active">高强度（每周 6–7 次训练）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>目标</label>
+          <div class="seg seg-3" role="radiogroup" aria-label="目标">
+            <label><input type="radio" name="goal" value="cut"><span>减脂</span></label>
+            <label><input type="radio" name="goal" value="maintain" checked><span>维持</span></label>
+            <label><input type="radio" name="goal" value="gain"><span>增肌</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>饮食偏好与忌口 <span class="hint">可多选，会直接影响食谱筛选</span></label>
+          <div class="chips" id="prefChips">
+            <label class="chip"><input type="checkbox" value="vegetarian"><span>素食</span></label>
+            <label class="chip"><input type="checkbox" value="vegan"><span>纯素</span></label>
+            <label class="chip"><input type="checkbox" value="no_dairy"><span>乳糖不耐</span></label>
+            <label class="chip"><input type="checkbox" value="no_seafood"><span>不吃水产</span></label>
+            <label class="chip"><input type="checkbox" value="no_nuts"><span>坚果过敏</span></label>
+            <label class="chip"><input type="checkbox" value="no_gluten"><span>无麸质</span></label>
+            <label class="chip"><input type="checkbox" value="no_egg"><span>不吃蛋</span></label>
+          </div>
+        </div>
+
+        <button class="btn btn-block" type="submit">生成我的营养方案</button>
+        <p class="form-alert" id="formAlert" role="alert"></p>
+      </form>
+
+      <aside class="card side-panel">
+        <div class="side-head">
+          <h3>实时体征读数</h3>
+          <span class="badge" id="bmiBadge">正常</span>
+        </div>
+        <div class="bmi-block">
+          <div class="bmi-num"><span id="bmiValue">20.2</span><em>BMI</em></div>
+          <div class="bmi-scale" aria-hidden="true">
+            <div class="scale-bar">
+              <i style="left:0;width:26.7%"></i><i class="s2" style="left:26.7%;width:33.3%"></i>
+              <i class="s3" style="left:60%;width:23.3%"></i><i class="s4" style="left:83.3%;width:16.7%"></i>
+            </div>
+            <div class="scale-marks"><span style="left:26.7%">18.5</span><span style="left:60%">24</span><span style="left:83.3%">28</span></div>
+            <div class="scale-pin" id="bmiPin" style="left:22%"></div>
+          </div>
+          <p class="bmi-tip" id="bmiTip">体重处于健康区间，保持当前饮食结构即可。</p>
+        </div>
+
+        <dl class="kv">
+          <div><dt>基础代谢 BMR</dt><dd><span id="kpiBmr">1280</span> kcal</dd></div>
+          <div><dt>每日总消耗 TDEE</dt><dd><span id="kpiTdee">1760</span> kcal</dd></div>
+          <div><dt>建议摄入</dt><dd class="em"><span id="kpiTarget">1760</span> kcal</dd></div>
+          <div><dt>建议饮水量</dt><dd><span id="kpiWater">1950</span> ml</dd></div>
+        </dl>
+        <p class="side-note">BMR 采用 Mifflin-St Jeor 公式；TDEE = BMR × 活动系数。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 营养看板 ================= -->
+<section class="section section-alt" id="dashboard">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">02 / 营养看板</p>
+      <h2>你的方案，拆成了 9 个数字</h2>
+      <p class="sec-desc">热量、三大营养素、五项微量营养素，一眼看清达标还是缺口。</p>
+    </header>
+
+    <div class="dash-grid">
+      <div class="card chart-card">
+        <div class="card-head"><h3>热量完成度</h3><span class="muted" id="kcalNote">—</span></div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 200 200" class="donut" id="donut" role="img" aria-label="热量完成度环形图">
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#efe9dd" stroke-width="18"/>
+            <circle id="donutArc" cx="100" cy="100" r="78" fill="none" stroke="url(#gradGreen)" stroke-width="18"
+                    stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"
+                    transform="rotate(-90 100 100)"/>
+            <defs>
+              <linearGradient id="gradGreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3f8a68"/><stop offset="100%" stop-color="#2f6b4f"/>
+              </linearGradient>
+            </defs>
+            <text x="100" y="94" text-anchor="middle" class="donut-num" id="donutNum">0</text>
+            <text x="100" y="118" text-anchor="middle" class="donut-sub" id="donutSub">kcal 已配 / 目标</text>
+          </svg>
+          <ul class="legend" id="macroLegend"></ul>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head"><h3>营养素达标率</h3><span class="muted">以推荐摄入量为 100%</span></div>
+        <svg viewBox="0 0 260 240" class="radar" id="radar" role="img" aria-label="营养素达标率雷达图"></svg>
+        <ul class="radar-list" id="radarList"></ul>
+      </div>
+
+      <div class="card advice-card">
+        <div class="card-head"><h3>AI 营养师建议</h3><span class="pill-ai">根据本次方案生成</span></div>
+        <div class="advice-list" id="adviceList" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 今日食谱 ================= -->
+<section class="section" id="today">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="sec-num">03 / 今日食谱</p>
+        <h2>三餐已经按克数称好</h2>
+        <p class="sec-desc">每餐份额按 3 : 4 : 3 分配；不满意任意一餐，点「换一换」重抽该餐组合。</p>
+      </div>
+      <button class="btn btn-ghost" id="shuffleAll">全部重排</button>
+    </header>
+
+    <div class="meal-grid" id="mealGrid"></div>
+    <p class="meal-total" id="mealTotal"></p>
+  </div>
+</section>
+
+<!-- ================= 一周食谱 ================= -->
+<section class="section section-alt" id="week">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="sec-num">04 / 一周食谱</p>
+        <h2>七天不重样，热量一条线</h2>
+        <p class="sec-desc">按天重抽食材组合，但每天总热量都锁定在同一目标上，方便你照着买菜。</p>
+      </div>
+      <button class="btn btn-ghost" id="regenWeek">重新生成本周</button>
+    </header>
+    <div class="week-table" id="weekTable"></div>
+  </div>
+</section>
+
+<!-- ================= 食物库 ================= -->
+<section class="section" id="foods">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">05 / 食物库</p>
+      <h2>方案里的每一种食材，都能查到出处</h2>
+      <p class="sec-desc">数据取自《中国食物成分表（第 6 版）》与 USDA FoodData Central，单位统一为每 100 g 可食部。</p>
+    </header>
+
+    <div class="food-toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="foodSearch" placeholder="搜索食材，如「西兰花」「鸡胸」" aria-label="搜索食材">
+      </div>
+      <div class="chips" id="catChips">
+        <button class="chip is-on" data-cat="all">全部</button>
+        <button class="chip" data-cat="staple">主食</button>
+        <button class="chip" data-cat="protein">蛋白</button>
+        <button class="chip" data-cat="veg">蔬菜</button>
+        <button class="chip" data-cat="fruit">水果</button>
+        <button class="chip" data-cat="fat">坚果油脂</button>
+      </div>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 方法论 ================= -->
+<section class="section section-dark" id="method">
+  <div class="wrap">
+    <header class="sec-head sec-head-light">
+      <p class="sec-num">06 / 方法论</p>
+      <h2>「AI」在这里做了什么</h2>
+      <p class="sec-desc">不是黑箱：配方生成是一条可审计的约束求解流程，每一步都能手算复核。</p>
+    </header>
+
+    <div class="method-grid">
+      <article class="method-card">
+        <span class="m-num">STEP 01</span>
+        <h3>能量需求推算</h3>
+        <p>用 Mifflin-St Jeor 公式求基础代谢，再乘活动系数得到每日总消耗，最后按减脂 −15% / 增肌 +10% 调整为目标热量。</p>
+        <code>BMR = 10W + 6.25H − 5A ± s</code>
+      </article>
+      <article class="method-card">
+        <span class="m-num">STEP 02</span>
+        <h3>营养素配比</h3>
+        <p>按目标设定蛋白质与脂肪的供能比，余下热量给碳水；蛋白质同时受 2 g/kg 体重上限约束，避免过量。</p>
+        <code>减脂 30:25:45 · 维持 22:30:48 · 增肌 25:25:50</code>
+      </article>
+      <article class="method-card">
+        <span class="m-num">STEP 03</span>
+        <h3>约束求解配餐</h3>
+        <p>以 3 : 4 : 3 拆分三餐，每餐按「主食 / 蛋白 / 蔬菜 / 油脂」槽位从食物库取样，用热量反推克数并做上下限裁剪。</p>
+        <code>g = 目标热量 ÷ (食物热量 / 100)</code>
+      </article>
+      <article class="method-card">
+        <span class="m-num">STEP 04</span>
+        <h3>评估与建议</h3>
+        <p>把当日摄入与推荐值比对，生成达标率；规则引擎据此挑选预置句式，填入真实数值，形成读得懂的反馈。</p>
+        <code>达标率 = 摄入量 ÷ 推荐量 × 100%</code>
+      </article>
+    </div>
+
+    <div class="disclaimer">
+      <strong>使用边界</strong>
+      <p>本项目为课程实践作品，输出结果基于公开营养学公式与食物成分数据，仅供饮食参考，不构成医疗或营养诊断建议。孕产妇、慢性病患者、进食障碍人群请咨询注册营养师或医生。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="f-brand">智膳 NutriMate</p>
+      <p class="f-desc">《人工智能基础与应用》课程大作业 · 纯前端静态站点</p>
+    </div>
+    <div class="f-links">
+      <a href="#top">回到顶部</a>
+      <a href="#method">计算说明</a>
+      <a href="#foods">数据来源</a>
+    </div>
+  </div>
+</footer>
+
+<script src="data/foods.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
